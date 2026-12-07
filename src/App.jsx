@@ -73,23 +73,27 @@ const App = () => {
   const sendEmail = (e) => {
     e.preventDefault(); // Sayfanın yenilenmesini engeller
 
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_dl4wjhd';
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_her5qkd';
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'RlXgVy-dNfpPR8z4y';
+
     emailjs
       .sendForm(
-        'service_dl4wjhd',    // <--- OUTLOOK SERVICE ID
-        'template_her5qkd',   // <--- TEMPLATE ID
+        serviceId,
+        templateId,
         form.current,
         {
-          publicKey: 'RlXgVy-dNfpPR8z4y', // <--- PUBLIC KEY
+          publicKey,
         }
       )
       .then(
         () => {
-          alert('Mesajınız başarıyla gönderildi! En kısa sürede dönüş yapacağım. 🚀');
-          e.target.reset(); // Formu temizle
+          alert('Message sent successfully! I will get back to you shortly.');
+          e.target.reset();
         },
         (error) => {
-          console.log('FAILED...', error.text);
-          alert('Bir hata oluştu. Lütfen doğrudan mail atın: yusufkozann@outlook.com');
+          console.error('EmailJS submission failed:', error.text);
+          alert('Failed to send message. Please email directly: yusufkozann@outlook.com');
         }
       );
   };
@@ -229,7 +233,7 @@ const App = () => {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              Electrical & Electronics Engineer | Robotics Researcher
+              Electrical & Electronics Engineer | Robotics & Autonomous Systems | AI-Assisted Signal Processing
             </motion.h2>
             
             <motion.p 
@@ -337,7 +341,7 @@ const App = () => {
             title="Erzurum Technical University"
             subtitle="B.Sc. Electrical & Electronics Engineering"
             location="Erzurum, Turkey"
-            period="2021 - Present"
+            period="Oct 2021 - Feb 2026"
             description="Relevant Coursework: Control Systems, Digital Signal Processing, Embedded Systems, Circuit Analysis. Building a comprehensive background in robotics and communication technologies."
           />
 
@@ -356,16 +360,18 @@ const App = () => {
 
           <ProjectCard
             title="Competitive Autonomous Robotics"
-            tech={["ROS 2", "Gazebo", "Sensor Fusion"]}
-            description="Award-winning internship project (Robot Craft). Engineered the navigation stack for a competitive robot, utilizing advanced sensor fusion to secure 1st place among international teams."
+            tech={["ROS", "C++", "Python", "Stage / LiDAR"]}
+            description="Award-winning internship project (RobotCraft 2024). Engineered the ROS 1 driver bridge, 2D Stage navigation/SLAM simulation, and robot software stack to secure 1st place among 8 international teams."
             brochurePath="./docs/proje_2.pdf"
+            repoUrl="https://github.com/yusufkozann/ROS_Integration"
           />
 
           <ProjectCard
             title="RF Signal Modulation Classifier"
-            tech={["TensorFlow", "Python", "CNN"]}
-            description="Designed a Convolutional Neural Network (CNN) model to classify complex radio signal modulations (BPSK, QPSK) with high accuracy using the RadioML dataset for signal processing."
+            tech={["TensorFlow", "Python", "CNN", "RadioML"]}
+            description="Designed phase-preserving 1D/2D Convolutional Neural Networks to classify RF modulations (BPSK, QPSK, 8PSK, QAM16/64, AM/FM) from raw I/Q samples using the RadioML 2016.10a dataset."
             brochurePath="./docs/proje_3.pdf"
+            repoUrl="https://github.com/yusufkozann/5G-Signal-Classification-AI"
           />
 
           <ProjectCard
@@ -388,7 +394,7 @@ const App = () => {
       <Section id="skills" title="Technical Skills">
         <motion.div variants={staggerContainer} className="max-w-4xl mx-auto">
           <div className="flex flex-wrap gap-3 justify-center">
-            {["ROS (Robot Operating System)", "SLAM", "C++", "Python", "MATLAB & Simulink", "LTSpice", "Linux", "STM32", "AutoCAD","LateX"].map((skill) => (
+            {["ROS (Robot Operating System)", "SLAM", "C++", "Python", "TensorFlow", "Deep Learning", "Signal Processing", "MATLAB & Simulink", "Linux", "STM32", "LTSpice", "AutoCAD", "LaTeX"].map((skill) => (
               <motion.span
                 key={skill}
                 variants={fadeInUp}
@@ -486,7 +492,7 @@ const App = () => {
                 <Linkedin size={24} />
               </a>
               <a
-                href="https://github.com/yusufkozan"
+                href="https://github.com/yusufkozann"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-neutral-400 hover:text-amber-400 transition-colors p-2 hover:bg-neutral-900 rounded-full"
@@ -573,7 +579,7 @@ const ExperienceCard = ({ icon, iconColor, title, subtitle, location, period, de
   );
 };
 
-const ProjectCard = ({ title, tech, description, brochurePath }) => {
+const ProjectCard = ({ title, tech, description, brochurePath, repoUrl }) => {
   return (
     <motion.div
       variants={fadeInUp}
@@ -596,14 +602,27 @@ const ProjectCard = ({ title, tech, description, brochurePath }) => {
       <p className="text-neutral-400 mb-8 leading-relaxed flex-grow text-sm">
         {description}
       </p>
-      <a
-        href={brochurePath}
-        download
-        className="flex items-center justify-center gap-2 px-4 py-3 bg-neutral-950 border border-neutral-800 text-neutral-300 rounded-lg hover:border-amber-500 hover:text-amber-400 transition-all font-medium text-sm group/btn"
-      >
-        <FileText size={18} className="group-hover/btn:scale-110 transition-transform" />
-        Technical Brochure
-      </a>
+      <div className="flex flex-col gap-2">
+        <a
+          href={brochurePath}
+          download
+          className="flex items-center justify-center gap-2 px-4 py-3 bg-neutral-950 border border-neutral-800 text-neutral-300 rounded-lg hover:border-amber-500 hover:text-amber-400 transition-all font-medium text-sm group/btn"
+        >
+          <FileText size={18} className="group-hover/btn:scale-110 transition-transform" />
+          Technical Brochure
+        </a>
+        {repoUrl && (
+          <a
+            href={repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 px-4 py-2.5 bg-neutral-950/60 border border-neutral-800 text-neutral-400 rounded-lg hover:border-amber-500/70 hover:text-amber-400 transition-all font-medium text-sm"
+          >
+            <Github size={16} />
+            Source Repository
+          </a>
+        )}
+      </div>
     </motion.div>
   );
 };
